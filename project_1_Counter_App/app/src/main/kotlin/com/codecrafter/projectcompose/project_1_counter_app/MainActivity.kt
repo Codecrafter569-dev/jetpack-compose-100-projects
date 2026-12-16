@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.Button
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Card
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
@@ -24,13 +27,264 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.dp
 import com.codecrafter.projectcompose.project_1_counter_app.ui.theme.ComposeEmptyActivityTheme
 
+private const val MAX_COUNT = 100
+
+@Composable
+fun CounterApp(){
+
+     var count by rememberSaveable{ mutableStateOf(0)}
+     var message by rememberSaveable{ mutableStateOf("")}
+  Column(
+      modifier = Modifier.fillMaxSize().padding(24.dp),
+      verticalArrangement = Arrangement.Center,
+      horizontalAlignment = Alignment.CenterHorizontally
+  ){
+    Text(
+    text="Counter",
+    style= MaterialTheme.typography.headlineMedium
+    )
+    
+    
+    Spacer(modifier = Modifier.height(16.dp))
+    Card{
+      Text(
+      text="$count",
+      style = MaterialTheme.typography.displayLarge,
+      color = MaterialTheme.colorScheme.primary,
+      modifier = Modifier.padding(horizontal = 48.dp,vertical = 24.dp)
+      )
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(text=message,
+    color = MaterialTheme.colorScheme.error
+    )
+    Spacer(modifier = Modifier.height(24.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)){
+      Button(onClick = {
+        if(count > 0){
+          count--
+          message = ""
+        }else{
+          message = "Can't Go below 0"
+        }
+      }){
+        Text("-")
+      }
+      
+      OutlinedButton(onClick = {
+        count = 0
+        message = ""
+      }){
+        Text("Reset")
+      }
+      
+      Button(onClick = {
+        if(count < MAX_COUNT){
+          count++
+          message = ""
+        }else{
+          message = "Maximum is $MAX_COUNT"
+        }
+      }){
+        Text("+")
+      }
+    }
+  }
+}
 
 
+
+
+class MainActivity : ComponentActivity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        //This is commented only for Get A Best App View
+      //  enableEdgeToEdge()
+        setContent {
+            ComposeEmptyActivityTheme {
+                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
+                    CounterApp()
+                }
+            }
+        }
+    }
+}
+
+
+/*
+
+@Composable
+fun CounterApp(){
+  Column(
+  modifier = Modifier.fillMaxSize(),
+  verticalArrangement = Arrangement.Center,
+  horizontalAlignment = Alignment.CenterHorizontally
+  ){
+    Card{
+    Text(
+    text="Count : 00",
+    style = MaterialTheme.typography.displayLarge,
+    modifier = Modifier.padding(horizontal = 48.dp,vertical = 24.dp)
+    )
+    }
+    
+    OutlinedButton(onClick = {}){Text("Reset")}
+  }
+}
+
+
+
+*/
+
+
+
+/*
+
+@Composable
+fun CounterApp(){
+  Column(
+  modifier = Modifier.fillMaxSize(),
+  verticalArrangement = Arrangement.Center
+  ){
+    Text(text="Counter : 0",
+    style = MaterialTheme.typography.displayLarge,
+    color = MaterialTheme.colorScheme.primary
+    )
+  }
+}
+
+
+*/
+
+/*
+
+
+@Composable
+fun CounterApp(){
+  var count by rememberSaveable{mutableStateOf(0)}
+  var message by rememberSaveable{mutableStateOf("")}
+  
+  Column(
+  modifier = Modifier.fillMaxSize(),
+  verticalArrangement = Arrangement.Center,
+  horizontalAlignment = Alignment.CenterHorizontally
+  ){
+    Text(text="Counter App",fontSize=56.sp)
+    Spacer(modifier = Modifier.height(16.dp))
+    Text(text="Count : $count",fontSize=67.sp)
+    Text(text=message,fontSize=33.sp)
+    Spacer(modifier = Modifier.height(30.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)){
+      Button(onClick=
+      {
+      if(count > 0){
+        count--
+        message = ""
+      }else{
+        message = "Can't Go below 0"
+      } }){
+        Text(text="-",fontSize=25.sp)
+      }
+      Button(onClick={count = 0}){
+        Text(text="Reset",fontSize=25.sp)
+      }
+      Button(onClick={
+           if(count < 100){
+             count++
+             message = ""
+           }else{
+             message = "Maximum is 100"
+           }
+      }){
+        Text(text="+",fontSize=25.sp)
+      }
+    }
+  }
+}
+
+
+
+
+*/
+
+
+/*
+
+@Composable
+fun CounterApp(){
+   var count by rememberSaveable{mutableStateOf(0)}
+   
+  Column(
+  modifier = Modifier.fillMaxSize(),
+  verticalArrangement = Arrangement.Center,
+  horizontalAlignment = Alignment.CenterHorizontally
+  ){
+    Text(text="Counter App",fontSize=56.sp)
+    Spacer(modifier = Modifier.height(16.dp))
+    Text(text="Count : $count",fontSize=67.sp)
+    Spacer(modifier = Modifier.height(30.dp))
+    Row(horizontalArrangement = Arrangement.spacedBy(16.dp)){
+      Button(onClick={count--},
+      enabled = count > 0){
+        Text(text="-",fontSize=25.sp)
+      }
+      Button(onClick={count = 0}){
+        Text(text="Reset",fontSize=25.sp)
+      }
+      Button(onClick={count = (count + 10).coerceAtMost(100)}){
+        Text(text="+",fontSize=25.sp)
+      }
+    }
+  }
+}
+
+*/
+
+
+/*
+@Composable
+fun CounterApp(){
+  var count by rememberSaveable{ mutableStateOf(0) }
+  Column(
+  modifier = Modifier.fillMaxSize(),
+  verticalArrangement = Arrangement.Center,
+  horizontalAlignment = Alignment.CenterHorizontally
+  ){
+    Text(text="$count",fontSize = 80.sp)
+    Button(onClick = {count++}){
+      Text(text="+",fontSize=40.sp)
+    }
+  }
+}
+
+
+*/
+
+
+/*
+
+@Composable
+fun CounterApp(){
+  val count = remember{mutableStateOf(0)}
+  
+  Column(
+  modifier = Modifier.fillMaxSize(),
+  verticalArrangement = Arrangement.Center,
+  horizontalAlignment = Alignment.CenterHorizontally
+  ){
+    Text(text="counter : ${count.value}",fontSize=22.sp)
+    Button(onClick={count.value = count.value + 1 }){
+      Text(text="+",fontSize=35.sp)
+    }
+  }
+}
+*/
 
 
 
@@ -325,19 +579,4 @@ fun GreetingPreview() {
 */
 
 
-
-class MainActivity : ComponentActivity() {
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        //This is commented only for Get A Best App View
-      //  enableEdgeToEdge()
-        setContent {
-            ComposeEmptyActivityTheme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    CounterApp()
-                }
-            }
-        }
-    }
-}
 
